@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HL Lunas - Dynamic Transaction Form</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "surface": "#fdf8f8",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fdf8f8",
+                        "on-primary-fixed-variant": "#474646",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-tertiary-container": "#b87500",
+                        "inverse-surface": "#313030",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary-fixed": "#1c1b1b",
+                        "surface-variant": "#e5e2e1",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#5f5e5e",
+                        "on-background": "#1c1b1b",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary-container": "#00714d",
+                        "on-surface": "#1c1b1b",
+                        "inverse-on-surface": "#f4f0ef",
+                        "surface-container-high": "#ebe7e6",
+                        "surface-container-low": "#f7f3f2",
+                        "outline": "#747878",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-surface-variant": "#444748",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002113",
+                        "secondary-container": "#6cf8bb",
+                        "surface-container": "#f1edec",
+                        "on-secondary-fixed-variant": "#005236",
+                        "secondary": "#006c49",
+                        "primary": "#000000",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#ddd9d8",
+                        "outline-variant": "#c4c7c7",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#1c1b1b",
+                        "on-primary-container": "#858383",
+                        "background": "#fdf8f8",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#000000",
+                        "primary-fixed": "#e5e2e1",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-tertiary-fixed": "#2a1700",
+                        "inverse-primary": "#c8c6c5",
+                        "secondary-fixed-dim": "#4edea3",
+                        "tertiary-container": "#2a1700",
+                        "tertiary-fixed": "#ffddb8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "stack-md": "16px",
+                        "base-unit": "4px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "stack-lg": "32px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Geist"],
+                        "body-base": ["Geist"],
+                        "data-sm": ["JetBrains Mono"],
+                        "headline-sm": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "body-sm": ["Geist"],
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Geist"],
+                        "data-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "data-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "data-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; background-color: #FAFAFA; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #111111 !important;
+            box-shadow: none !important;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #E5E7EB; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Sidebar Component (Predicted) -->
+<aside class="w-64 h-screen fixed left-0 top-0 border-r border-outline-variant bg-surface flex flex-col py-stack-lg px-stack-md z-50">
+<div class="mb-10 px-2 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary text-white flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md text-primary leading-none">HL Lunas</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant opacity-60">Financial Management</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 transition-colors duration-200 cursor-pointer active:opacity-80 text-on-surface-variant hover:bg-surface-container-high rounded-lg">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-base text-body-base">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 transition-colors duration-200 cursor-pointer active:opacity-80 text-on-surface-variant hover:bg-surface-container-high rounded-lg">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-base text-body-base">Customers</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 transition-colors duration-200 cursor-pointer active:opacity-80 text-on-surface-variant hover:bg-surface-container-high rounded-lg">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-base text-body-base">Products</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 transition-colors duration-200 cursor-pointer active:opacity-80 text-primary font-bold border-r-2 border-primary bg-surface-container-low rounded-r-none">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-body-base text-body-base">Transactions</span>
+</div>
+</nav>
+<div class="mt-auto space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 transition-colors duration-200 cursor-pointer active:opacity-80 text-on-surface-variant hover:bg-surface-container-high rounded-lg">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-base text-body-base">Settings</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 transition-colors duration-200 cursor-pointer active:opacity-80 text-on-surface-variant hover:bg-surface-container-high rounded-lg">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-base text-body-base">Support</span>
+</div>
+</div>
+</aside>
+<!-- Header Component (Predicted) -->
+<header class="h-16 w-[calc(100%-256px)] fixed top-0 right-0 z-40 border-b border-outline-variant bg-surface flex items-center justify-between px-margin-desktop ml-64">
+<div class="flex items-center gap-4">
+<button class="md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-headline-sm text-headline-sm text-primary">New Entry</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</div>
+<div class="flex items-center gap-2 cursor-pointer">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a business manager in a crisp white shirt, minimalist lighting, clean corporate photography style, fintech atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2MdTolf5RD5TRvHcU9oRvJDn6CygBKKgPZmAk-sibCVUm72OlRRYMoxbnH9IZf3VeWmCVr3VwT8wrrla036wI5gL3TKQb6BS8vxRWpJq8sGMmqAkQQf0_7kQfK1WKPngLmYpNJs6edCJyI7n6kvVeCAFouujMWxe-2fjInw3XDSJx_-chlo0ti57pVdGe8DL72cy1EDpAJFnCePFAuJLGGL-mKD0pNo5IHbDr9CZqBX9kHW5WJmoemQryXG1BIXAG09zmJD3CGzsU"/>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 pb-32 min-h-screen">
+<div class="max-w-container-max mx-auto px-margin-desktop py-stack-lg">
+<form class="space-y-gutter" id="transactionForm">
+<!-- Top Section: General Info & Bonus Mode -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Basic Info Card -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-outline-variant rounded-xl p-stack-md shadow-sm">
+<div class="flex flex-col gap-stack-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Date</label>
+<input class="w-full border-outline-variant rounded-lg font-body-sm text-body-sm h-11 px-3" id="date_picker" type="date" value="2023-10-27"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Nomor Bon</label>
+<div class="relative">
+<input class="w-full border-outline-variant rounded-lg font-data-md text-data-md h-11 px-3 mono" placeholder="BON-0000" type="text"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant opacity-40 material-symbols-outlined text-[18px]">tag</span>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Customer</label>
+<select class="w-full border-outline-variant rounded-lg font-body-sm text-body-sm h-11 px-3 appearance-none bg-no-repeat bg-[right_0.75rem_center] bg-[length:1em_1em]" style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23747878%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E');">
+<option>Select Customer</option>
+<option>Budi Santoso</option>
+<option>Siti Aminah</option>
+<option>Toko Berkah Jaya</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Side Toggle/Settings Card -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<div class="bg-white border border-outline-variant rounded-xl p-stack-md shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-indigo-600">redeem</span>
+<span class="font-headline-sm text-headline-sm">Bonus Mode</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="bonus_toggle" onchange="toggleBonus()" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+</label>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-tight">Enable bonus calculations for this transaction. This applies to specific "BR" type items.</p>
+</div>
+<div class="bg-white border border-outline-variant rounded-xl p-stack-md shadow-sm space-y-stack-sm">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Ongkir (IDR)</label>
+<input class="w-full border-outline-variant rounded-lg font-data-md text-data-md h-11 px-3 mono text-right" id="ongkir_input" oninput="calculateTotals()" placeholder="0" type="number"/>
+</div>
+</div>
+</div>
+<!-- Line Items Section (Bento Grid Style for desktop, List for mobile) -->
+<div class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-stack-md py-4 bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">list_alt</span>
+<span class="font-headline-sm text-headline-sm">Line Items</span>
+</div>
+<button class="bg-primary text-white px-4 py-2 rounded-lg font-body-sm flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all" onclick="addRow()" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                            Add New Item
+                        </button>
+</div>
+<div class="p-0 overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest border-b border-outline-variant">
+<th class="px-stack-md py-3 text-left font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Product</th>
+<th class="px-stack-md py-3 text-center font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider w-32">Qty</th>
+<th class="px-stack-md py-3 text-center font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider w-24">Type</th>
+<th class="px-stack-md py-3 text-right font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider w-48">Unit Price</th>
+<th class="px-stack-md py-3 text-right font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider w-48">Total</th>
+<th class="px-stack-md py-3 text-center w-12"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="lineItemsBody">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-stack-md py-4">
+<select class="w-full border-outline-variant rounded-lg font-body-sm h-10 px-2" onchange="updatePrice(this)">
+<option data-price="0" value="0">Select Product</option>
+<option data-price="250000" data-type="LM" value="1">Premium Leather Bag</option>
+<option data-price="45000" data-type="BR" value="2">Basic Ribbed Tee</option>
+<option data-price="1250000" data-type="LM" value="3">Executive Desk</option>
+</select>
+</td>
+<td class="px-stack-md py-4">
+<input class="w-full border-outline-variant rounded-lg font-data-md text-data-md h-10 px-2 mono text-center qty-input" oninput="calculateRow(this)" type="number" value="1"/>
+</td>
+<td class="px-stack-md py-4 text-center">
+<span class="type-badge inline-block px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-[10px] uppercase">--</span>
+</td>
+<td class="px-stack-md py-4 text-right">
+<span class="unit-price mono font-data-md text-data-md">IDR 0</span>
+</td>
+<td class="px-stack-md py-4 text-right">
+<span class="row-total mono font-data-lg text-data-lg font-bold">IDR 0</span>
+</td>
+<td class="px-stack-md py-4 text-center">
+<button class="text-on-surface-variant hover:text-error transition-colors" onclick="removeRow(this)" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Description Area -->
+<div class="bg-white border border-outline-variant rounded-xl p-stack-md shadow-sm space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Description / Notes</label>
+<textarea class="w-full border-outline-variant rounded-lg font-body-sm text-body-sm p-3 resize-none" placeholder="Add internal notes about this transaction..." rows="3"></textarea>
+</div>
+</form>
+</div>
+</main>
+<!-- Bottom Sticky Summary Panel -->
+<footer class="fixed bottom-0 left-64 right-0 bg-white border-t border-outline-variant z-50 p-stack-md">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row items-center justify-between gap-stack-md">
+<div class="flex items-center gap-12 w-full md:w-auto">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Subtotal Omzet</span>
+<span class="font-data-lg text-data-lg mono" id="subtotal_display">IDR 0</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Ongkir</span>
+<span class="font-data-lg text-data-lg mono text-on-surface-variant" id="ongkir_display">IDR 0</span>
+</div>
+<div class="h-10 w-[1px] bg-outline-variant hidden md:block"></div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-secondary font-bold uppercase">Grand Total Amount Owed</span>
+<span class="font-display-lg text-[28px] font-bold mono text-primary" id="grand_total_display">IDR 0</span>
+</div>
+</div>
+<div class="flex gap-stack-md w-full md:w-auto">
+<button class="flex-1 md:flex-none px-8 py-3 border border-outline-variant rounded-xl font-headline-sm hover:bg-surface-container-low transition-colors" type="button">Draft</button>
+<button class="flex-1 md:flex-none px-12 py-3 bg-primary text-white rounded-xl font-headline-sm hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-primary/10" form="transactionForm" type="submit">Process Transaction</button>
+</div>
+</div>
+</footer>
+<script>
+        function updatePrice(selectElement) {
+            const row = selectElement.closest('tr');
+            const selectedOption = selectElement.options[selectElement.selectedIndex];
+            const price = parseFloat(selectedOption.getAttribute('data-price')) || 0;
+            const type = selectedOption.getAttribute('data-type') || '--';
+            
+            row.querySelector('.unit-price').innerText = `IDR ${price.toLocaleString('id-ID')}`;
+            row.querySelector('.unit-price').setAttribute('data-raw', price);
+            
+            const badge = row.querySelector('.type-badge');
+            badge.innerText = type;
+            if(type === 'BR') {
+                badge.className = 'type-badge inline-block px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-[10px] uppercase';
+            } else if(type === 'LM') {
+                badge.className = 'type-badge inline-block px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-caps text-[10px] uppercase';
+            } else {
+                badge.className = 'type-badge inline-block px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-[10px] uppercase';
+            }
+            
+            calculateRow(row.querySelector('.qty-input'));
+        }
+
+        function calculateRow(qtyInput) {
+            const row = qtyInput.closest('tr');
+            const qty = parseFloat(qtyInput.value) || 0;
+            const price = parseFloat(row.querySelector('.unit-price').getAttribute('data-raw')) || 0;
+            const total = qty * price;
+            
+            row.querySelector('.row-total').innerText = `IDR ${total.toLocaleString('id-ID')}`;
+            row.querySelector('.row-total').setAttribute('data-raw', total);
+            
+            calculateTotals();
+        }
+
+        function calculateTotals() {
+            let subtotal = 0;
+            document.querySelectorAll('.row-total').forEach(el => {
+                subtotal += parseFloat(el.getAttribute('data-raw')) || 0;
+            });
+            
+            const ongkir = parseFloat(document.getElementById('ongkir_input').value) || 0;
+            const grandTotal = subtotal + ongkir;
+            
+            document.getElementById('subtotal_display').innerText = `IDR ${subtotal.toLocaleString('id-ID')}`;
+            document.getElementById('ongkir_display').innerText = `IDR ${ongkir.toLocaleString('id-ID')}`;
+            document.getElementById('grand_total_display').innerText = `IDR ${grandTotal.toLocaleString('id-ID')}`;
+        }
+
+        function addRow() {
+            const tbody = document.getElementById('lineItemsBody');
+            const template = tbody.rows[0].cloneNode(true);
+            
+            // Clear inputs
+            template.querySelector('select').selectedIndex = 0;
+            template.querySelector('.qty-input').value = 1;
+            template.querySelector('.unit-price').innerText = 'IDR 0';
+            template.querySelector('.unit-price').setAttribute('data-raw', 0);
+            template.querySelector('.row-total').innerText = 'IDR 0';
+            template.querySelector('.row-total').setAttribute('data-raw', 0);
+            template.querySelector('.type-badge').innerText = '--';
+            template.querySelector('.type-badge').className = 'type-badge inline-block px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-[10px] uppercase';
+            
+            tbody.appendChild(template);
+        }
+
+        function removeRow(btn) {
+            const tbody = document.getElementById('lineItemsBody');
+            if (tbody.rows.length > 1) {
+                btn.closest('tr').remove();
+                calculateTotals();
+            }
+        }
+
+        function toggleBonus() {
+            const isChecked = document.getElementById('bonus_toggle').checked;
+            // Visual cues for bonus mode activation could be added here
+            console.log("Bonus Mode:", isChecked);
+        }
+
+        // Initialize with Today's Date
+        window.onload = () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date_picker').value = today;
+        }
+    </script>
+</body></html>

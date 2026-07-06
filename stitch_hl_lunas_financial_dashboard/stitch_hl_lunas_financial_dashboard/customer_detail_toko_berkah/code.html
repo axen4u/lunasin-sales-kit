@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Detail - HL Lunas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "surface": "#fdf8f8",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fdf8f8",
+                        "on-primary-fixed-variant": "#474646",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-tertiary-container": "#b87500",
+                        "inverse-surface": "#313030",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary-fixed": "#1c1b1b",
+                        "surface-variant": "#e5e2e1",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#5f5e5e",
+                        "on-background": "#1c1b1b",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary-container": "#00714d",
+                        "on-surface": "#1c1b1b",
+                        "inverse-on-surface": "#f4f0ef",
+                        "surface-container-high": "#ebe7e6",
+                        "surface-container-low": "#f7f3f2",
+                        "outline": "#747878",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-surface-variant": "#444748",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002113",
+                        "secondary-container": "#6cf8bb",
+                        "surface-container": "#f1edec",
+                        "on-secondary-fixed-variant": "#005236",
+                        "secondary": "#006c49",
+                        "primary": "#000000",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#ddd9d8",
+                        "outline-variant": "#c4c7c7",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#1c1b1b",
+                        "on-primary-container": "#858383",
+                        "background": "#fdf8f8",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#000000",
+                        "primary-fixed": "#e5e2e1",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-tertiary-fixed": "#2a1700",
+                        "inverse-primary": "#c8c6c5",
+                        "secondary-fixed-dim": "#4edea3",
+                        "tertiary-container": "#2a1700",
+                        "tertiary-fixed": "#ffddb8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "stack-md": "16px",
+                        "base-unit": "4px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "stack-lg": "32px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Geist"],
+                        "body-base": ["Geist"],
+                        "data-sm": ["JetBrains Mono"],
+                        "headline-sm": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "body-sm": ["Geist"],
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Geist"],
+                        "data-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "data-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "data-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; background-color: #FAFAFA; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .status-chip { @apply px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider; }
+        .lunas-chip { background-color: #ecfdf5; color: #10b981; }
+        .pending-chip { background-color: #fffbeb; color: #d97706; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .glass-modal { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="w-64 h-screen fixed left-0 top-0 border-r border-outline-variant dark:border-outline flex flex-col py-stack-lg px-stack-md bg-surface dark:bg-inverse-surface z-50">
+<div class="mb-stack-lg">
+<h1 class="text-headline-md font-headline-md text-primary dark:text-primary-fixed">HL Lunas</h1>
+<p class="text-body-sm text-on-surface-variant">Financial Management</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-base text-body-base">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-primary dark:text-primary-fixed font-bold border-r-2 border-primary bg-surface-container-low" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-base text-body-base">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-base text-body-base">Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-body-base text-body-base">Transactions</span>
+</a>
+</nav>
+<div class="mt-auto pt-stack-md border-t border-outline-variant">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-base text-body-base">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-base text-body-base">Support</span>
+</a>
+</div>
+</aside>
+<!-- Top AppBar -->
+<header class="h-16 w-[calc(100%-256px)] fixed top-0 right-0 z-40 bg-surface dark:bg-inverse-surface border-b border-outline-variant flex items-center justify-between px-margin-desktop">
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="font-headline-sm text-headline-sm">Customer Details</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant p-2 cursor-pointer hover:bg-surface-container-high rounded-full transition-all">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional studio headshot of a financial manager in a bright, modern office setting. The lighting is soft and natural, emphasizing a high-contrast minimalist aesthetic with clean white backgrounds and sharp professional attire. The overall mood is authoritative yet reliable, aligning with a premium fintech brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXX0Goo5czfSHbdb2JX_D4YTd6eUaUilshxQGWuHT3a9TJhsX6xrhZvIKr5NUlHXIyGeRNHK6v1M2vtGS-IOllsYKKUj__h6g4QAGLzSrrZ49XHlY4sfm2SZ0vUM7tqsMuBCMgGGfgIDKsXW89ba4FP0EvtGpmsmxrLbqejGCJgXJXecyL6ZtY5c6_nlSopZoTyhxhw6yqWYFGnAqolzLzW4yHXtiUHYCaV6RY7glM35Uakd6kpYSo6ESkSl2bu1p-4RjnVJefpoLL"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="max-w-container-max mx-auto px-margin-desktop py-stack-lg">
+<!-- Customer Header Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg mb-stack-lg shadow-sm">
+<div class="flex flex-col md:flex-row justify-between items-start gap-gutter">
+<div class="flex gap-stack-md">
+<div class="w-16 h-16 rounded-xl bg-primary flex items-center justify-center text-white text-headline-md font-bold">TB</div>
+<div>
+<h3 class="font-display-lg text-[32px] text-primary mb-1">Toko Berkah</h3>
+<div class="flex flex-wrap gap-2 items-center">
+<span class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">card_giftcard</span>
+                                    2 Bonuses Available
+                                </span>
+<span class="text-on-surface-variant text-body-sm px-2">|</span>
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">LM:</span>
+<div class="flex gap-1">
+<span class="bg-surface-container text-on-surface px-2 py-0.5 rounded text-xs font-mono">20</span>
+<span class="bg-surface-container text-on-surface px-2 py-0.5 rounded text-xs font-mono">20</span>
+<span class="bg-surface-container text-on-surface px-2 py-0.5 rounded text-xs font-mono">10</span>
+</div>
+</div>
+<span class="text-on-surface-variant text-body-sm px-1">•</span>
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">BR:</span>
+<div class="flex gap-1">
+<span class="bg-surface-container text-on-surface px-2 py-0.5 rounded text-xs font-mono">10</span>
+<span class="bg-surface-container text-on-surface px-2 py-0.5 rounded text-xs font-mono">5</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-stack-sm">
+<button class="px-stack-md py-2 border border-outline-variant rounded-lg font-body-base hover:bg-surface-container-high transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">edit</span>
+                            Edit Profile
+                        </button>
+<button class="px-stack-md py-2 bg-primary text-white rounded-lg font-body-base hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">add</span>
+                            New Transaction
+                        </button>
+</div>
+</div>
+</section>
+<!-- History Groups -->
+<div class="space-y-stack-lg">
+<!-- Month Group: July 2026 -->
+<div class="group">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-4">
+<h4 class="font-headline-md text-headline-md">July 2026</h4>
+<span class="status-chip bg-surface-container-high text-on-surface-variant">Current Period</span>
+</div>
+<button class="px-6 py-2 bg-primary text-white rounded-lg font-bold text-sm hover:bg-black/80 transition-all shadow-sm flex items-center gap-2" onclick="openModal()">
+<span class="material-symbols-outlined text-sm">done_all</span>
+                            Settle Month
+                        </button>
+</div>
+<!-- Summary Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-6">
+<div class="bg-white border border-outline-variant p-stack-md rounded-xl">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-2">Monthly Piutang</p>
+<p class="font-data-lg text-data-lg text-error">IDR 12.450.000</p>
+</div>
+<div class="bg-white border border-outline-variant p-stack-md rounded-xl">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-2">Monthly Paid</p>
+<p class="font-data-lg text-data-lg text-secondary">IDR 8.200.000</p>
+</div>
+<div class="bg-white border border-outline-variant p-stack-md rounded-xl">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-2">Recognized Omzet</p>
+<p class="font-data-lg text-data-lg text-primary">IDR 20.650.000</p>
+</div>
+</div>
+<!-- Transactions Table -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-stack-md py-3 font-label-caps text-label-caps text-on-surface-variant">Date</th>
+<th class="px-stack-md py-3 font-label-caps text-label-caps text-on-surface-variant">Invoice #</th>
+<th class="px-stack-md py-3 font-label-caps text-label-caps text-on-surface-variant">Amount</th>
+<th class="px-stack-md py-3 font-label-caps text-label-caps text-on-surface-variant">Status</th>
+<th class="px-stack-md py-3 font-label-caps text-label-caps text-on-surface-variant text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-stack-md py-4 font-data-md text-data-md">12 Jul 2026</td>
+<td class="px-stack-md py-4 font-body-base text-body-base">INV/2026/0712</td>
+<td class="px-stack-md py-4 font-data-md text-data-md">IDR 4.500.000</td>
+<td class="px-stack-md py-4">
+<span class="status-chip pending-chip">Pending</span>
+</td>
+<td class="px-stack-md py-4 text-right">
+<button class="text-secondary font-bold text-sm hover:underline flex items-center gap-1 justify-end ml-auto">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                                            Lunas
+                                        </button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors bg-surface-container-low/20">
+<td class="px-stack-md py-4 font-data-md text-data-md">08 Jul 2026</td>
+<td class="px-stack-md py-4 font-body-base text-body-base">INV/2026/0708</td>
+<td class="px-stack-md py-4 font-data-md text-data-md">IDR 3.700.000</td>
+<td class="px-stack-md py-4">
+<span class="status-chip lunas-chip">Lunas</span>
+</td>
+<td class="px-stack-md py-4 text-right">
+<span class="text-on-surface-variant text-xs italic">Paid on 10 Jul</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-stack-md py-4 font-data-md text-data-md">02 Jul 2026</td>
+<td class="px-stack-md py-4 font-body-base text-body-base">INV/2026/0702</td>
+<td class="px-stack-md py-4 font-data-md text-data-md">IDR 4.250.000</td>
+<td class="px-stack-md py-4">
+<span class="status-chip pending-chip">Pending</span>
+</td>
+<td class="px-stack-md py-4 text-right">
+<button class="text-secondary font-bold text-sm hover:underline flex items-center gap-1 justify-end ml-auto">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                                            Lunas
+                                        </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Month Group: June 2026 -->
+<div class="opacity-80">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-4">
+<h4 class="font-headline-md text-headline-md">June 2026</h4>
+<span class="status-chip lunas-chip">Fully Settled</span>
+</div>
+</div>
+<!-- Simplified Summary for closed months -->
+<div class="bg-white border border-outline-variant p-stack-md rounded-xl flex justify-between items-center">
+<div class="flex gap-12">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Total Omzet</p>
+<p class="font-data-md text-data-md">IDR 42.000.000</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Collection Rate</p>
+<p class="font-data-md text-data-md text-secondary">100%</p>
+</div>
+</div>
+<button class="text-primary font-bold text-sm flex items-center gap-1">
+                            View Report <span class="material-symbols-outlined text-base">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal Mockup: Tanggal Pelunasan -->
+<div class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/40 backdrop-blur-sm" id="settlementModal">
+<div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-outline-variant transform transition-all scale-95 opacity-0 duration-300" id="modalContent">
+<div class="p-stack-lg border-b border-outline-variant flex justify-between items-center">
+<div>
+<h3 class="font-headline-sm text-headline-sm">Konfirmasi Pelunasan</h3>
+<p class="text-body-sm text-on-surface-variant">Update status pembayaran bulan July 2026</p>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container rounded-full p-1" onclick="closeModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-stack-lg space-y-stack-md">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Pilih Tanggal Pelunasan</label>
+<div class="relative">
+<input class="w-full border-outline-variant rounded-lg focus:ring-primary focus:border-primary font-body-base p-3" type="date" value="2026-07-15"/>
+<span class="absolute right-3 top-3 text-on-surface-variant pointer-events-none material-symbols-outlined">calendar_today</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl space-y-2 border border-outline-variant">
+<div class="flex justify-between">
+<span class="text-body-sm">Total Piutang:</span>
+<span class="font-mono font-bold">IDR 12.450.000</span>
+</div>
+<div class="flex justify-between text-secondary">
+<span class="text-body-sm font-bold">Saldo Setelah Lunas:</span>
+<span class="font-mono font-bold">IDR 0</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 bg-amber-50 border border-amber-200 rounded-lg">
+<span class="material-symbols-outlined text-amber-600">info</span>
+<p class="text-xs text-amber-800 leading-tight">Pastikan dana sudah diterima di rekening utama sebelum melakukan konfirmasi pelunasan akhir bulan.</p>
+</div>
+</div>
+<div class="p-stack-lg bg-surface-container-lowest flex gap-3">
+<button class="flex-1 py-3 border border-outline-variant rounded-lg font-bold text-sm hover:bg-surface-container transition-colors" onclick="closeModal()">
+                    Batalkan
+                </button>
+<button class="flex-1 py-3 bg-primary text-white rounded-lg font-bold text-sm hover:opacity-90 transition-opacity">
+                    Konfirmasi Lunas
+                </button>
+</div>
+</div>
+</div>
+<script>
+        function openModal() {
+            const modal = document.getElementById('settlementModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('settlementModal');
+            const content = document.getElementById('modalContent');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Micro-interactions for table rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateX(4px)';
+                row.style.transition = 'transform 0.2s ease-out';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,70 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Customer {
+  id              Int           @id @default(autoincrement())
+  name            String
+  discount_lm     Float[]       // Array of cascading discounts, e.g. [20.0, 20.0, 10.0]
+  discount_br     Float[]       // Array of cascading discounts, e.g. [10.0, 5.0]
+  threshold_bonus Decimal       @db.Decimal(15, 2)
+  is_deleted      Boolean       @default(false)
+  created_at      DateTime      @default(now())
+  updated_at      DateTime      @updatedAt
+  transactions    Transaction[]
+
+  @@map("customers")
+}
+
+model Product {
+  id               Int               @id @default(autoincrement())
+  name             String
+  type             String            // Strictly "LM" or "BR"
+  base_price       Decimal           @db.Decimal(15, 2)
+  cost_price       Decimal           @db.Decimal(15, 2) // Modal price, excluded from profit if transaction is bonus
+  is_deleted       Boolean           @default(false)
+  created_at       DateTime          @default(now())
+  updated_at       DateTime          @updatedAt
+  transactionItems TransactionItem[]
+
+  @@map("products")
+}
+
+model Transaction {
+  id              Int               @id @default(autoincrement())
+  bon_number      String            @unique
+  date            DateTime
+  customer_id     Int
+  customer        Customer          @relation(fields: [customer_id], references: [id])
+  status          String            // "Draft", "Piutang", "Lunas"
+  settlement_date DateTime?
+  is_bonus        Boolean           @default(false)
+  ongkir          Decimal           @db.Decimal(15, 2)
+  description     String?
+  created_at      DateTime          @default(now())
+  updated_at      DateTime          @updatedAt
+  items           TransactionItem[]
+
+  @@map("transactions")
+}
+
+model TransactionItem {
+  id               Int         @id @default(autoincrement())
+  transaction_id   Int
+  transaction      Transaction @relation(fields: [transaction_id], references: [id], onDelete: Cascade)
+  product_id       Int
+  product          Product     @relation(fields: [product_id], references: [id])
+  qty              Int
+  unit_price       Decimal     @db.Decimal(15, 2) // Base unit price before discounts
+  discount_applied Float[]     // Snapshot of cascading discounts applied, e.g. [20.0, 20.0]
+  net_unit_price   Decimal     @db.Decimal(15, 2) // Calculated net unit price after discounts
+  net_total_price  Decimal     @db.Decimal(15, 2) // qty * net_unit_price (0 if transaction is bonus)
+  cost_price       Decimal     @db.Decimal(15, 2) // Snapshot of cost_price at transaction time
+
+  @@map("transaction_items")
+}

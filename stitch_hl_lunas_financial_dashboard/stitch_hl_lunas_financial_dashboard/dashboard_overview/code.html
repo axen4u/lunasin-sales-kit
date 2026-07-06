@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HL Lunas | Dashboard Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #fdf8f8;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .status-chip {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary": "#ffffff",
+                      "surface": "#fdf8f8",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#fdf8f8",
+                      "on-primary-fixed-variant": "#474646",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "on-tertiary-container": "#b87500",
+                      "inverse-surface": "#313030",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-primary-fixed": "#1c1b1b",
+                      "surface-variant": "#e5e2e1",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-tint": "#5f5e5e",
+                      "on-background": "#1c1b1b",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-secondary-container": "#00714d",
+                      "on-surface": "#1c1b1b",
+                      "inverse-on-surface": "#f4f0ef",
+                      "surface-container-high": "#ebe7e6",
+                      "surface-container-low": "#f7f3f2",
+                      "outline": "#747878",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "on-surface-variant": "#444748",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed": "#002113",
+                      "secondary-container": "#6cf8bb",
+                      "surface-container": "#f1edec",
+                      "on-secondary-fixed-variant": "#005236",
+                      "secondary": "#006c49",
+                      "primary": "#000000",
+                      "on-error": "#ffffff",
+                      "surface-dim": "#ddd9d8",
+                      "outline-variant": "#c4c7c7",
+                      "on-secondary": "#ffffff",
+                      "primary-container": "#1c1b1b",
+                      "on-primary-container": "#858383",
+                      "background": "#fdf8f8",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#000000",
+                      "primary-fixed": "#e5e2e1",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "on-tertiary-fixed": "#2a1700",
+                      "inverse-primary": "#c8c6c5",
+                      "secondary-fixed-dim": "#4edea3",
+                      "tertiary-container": "#2a1700",
+                      "tertiary-fixed": "#ffddb8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "40px",
+                      "stack-md": "16px",
+                      "base-unit": "4px",
+                      "margin-mobile": "16px",
+                      "stack-sm": "8px",
+                      "gutter": "24px",
+                      "stack-lg": "32px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Geist"],
+                      "body-base": ["Geist"],
+                      "data-sm": ["JetBrains Mono"],
+                      "headline-sm": ["Geist"],
+                      "label-caps": ["Geist"],
+                      "body-sm": ["Geist"],
+                      "data-lg": ["JetBrains Mono"],
+                      "headline-md": ["Geist"],
+                      "data-md": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-base": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "data-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "data-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "data-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar Anchor -->
+<aside class="w-64 h-screen fixed left-0 top-0 border-r border-outline-variant bg-surface flex flex-col py-stack-lg px-stack-md z-50">
+<div class="mb-10 px-2">
+<h1 class="text-headline-md font-headline-md text-primary tracking-tighter">HL Lunas</h1>
+<p class="text-body-sm text-on-surface-variant">Financial Management</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 text-primary font-bold border-r-2 border-primary bg-surface-container-low cursor-pointer transition-colors duration-200">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-base text-body-base">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high cursor-pointer transition-colors duration-200">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-base text-body-base">Customers</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high cursor-pointer transition-colors duration-200">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-base text-body-base">Products</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high cursor-pointer transition-colors duration-200">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-body-base text-body-base">Transactions</span>
+</div>
+</nav>
+<div class="mt-auto pt-6 space-y-1">
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-headline-sm text-sm mb-6 flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm">add</span>
+                Add New Entry
+            </button>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high cursor-pointer transition-colors duration-200">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-base text-body-base">Settings</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high cursor-pointer transition-colors duration-200">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-base text-body-base">Support</span>
+</div>
+</div>
+</aside>
+<!-- TopAppBar Anchor -->
+<header class="h-16 w-[calc(100%-256px)] fixed top-0 right-0 z-40 border-b border-outline-variant bg-surface flex items-center justify-between px-margin-desktop ml-64">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-sm text-headline-sm text-primary">Overview</h2>
+<div class="bg-surface-container-low px-3 py-1 rounded-full text-xs font-medium text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                FY 2026 Live
+            </div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-1 focus:ring-primary" placeholder="Search transactions..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors active:scale-95">notifications</span>
+<div class="flex items-center gap-2 cursor-pointer group active:scale-95 transition-transform">
+<img class="w-8 h-8 rounded-full border border-outline-variant" data-alt="Professional studio portrait of a finance manager, minimalist aesthetic, clean high-contrast lighting, modern fintech branding background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDas6OQrkn1HYLoKIKD39EkjCKGUDCdsREzOYTawVM12GV7mRba6DZZblQw3IseBuSWrfASQk3Fj49-xhWgWUrBDahRt5NiajHLWFB2N1NGEy33-AsStBNUPAB9O6PzKkVnuFIw3-k8RPFRwy68njCYFmkfKAAMQc2axef6GrMoXrVphWYjsPMHxkwoe7DYClfQCHYfOlCgZlsJzBWgDDsEZr-8LrsQygcKdvtHWxpWBdB9t1OmaL2h8MJm42FCj6c8E6KHXJTGkRA9"/>
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="max-w-[1280px] mx-auto px-margin-desktop py-stack-lg">
+<!-- Bento Grid Header -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-stack-lg">
+<!-- Metric Card: Total Omzet -->
+<div class="bg-white border border-outline-variant p-stack-md rounded-xl hover:border-secondary transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">TOTAL OMZET (LUNAS)</span>
+<div class="p-2 rounded-lg bg-secondary-container/30 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-data-lg text-display-lg text-primary tracking-tighter">
+<span class="text-headline-sm font-headline-sm mr-1">IDR</span>1.428.500<span class="text-headline-md">.00</span>
+</span>
+<div class="flex items-center gap-1 mt-2 text-secondary text-sm font-semibold">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                            +12.4% vs last month
+                        </div>
+</div>
+</div>
+<!-- Metric Card: Total Laba HL -->
+<div class="bg-white border border-outline-variant p-stack-md rounded-xl hover:border-primary transition-colors">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">TOTAL LABA HL</span>
+<div class="p-2 rounded-lg bg-surface-container-highest text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-data-lg text-display-lg text-primary tracking-tighter">
+<span class="text-headline-sm font-headline-sm mr-1">IDR</span>342.120<span class="text-headline-md">.00</span>
+</span>
+<div class="flex items-center gap-1 mt-2 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                            Updated 2h ago
+                        </div>
+</div>
+</div>
+<!-- Metric Card: Total Piutang -->
+<div class="bg-white border border-outline-variant p-stack-md rounded-xl hover:border-tertiary-fixed-dim transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">TOTAL PIUTANG (OUTSTANDING)</span>
+<div class="p-2 rounded-lg bg-tertiary-fixed/30 text-on-tertiary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pending_actions</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-data-lg text-display-lg text-on-tertiary-container tracking-tighter">
+<span class="text-headline-sm font-headline-sm mr-1">IDR</span>185.750<span class="text-headline-md">.00</span>
+</span>
+<div class="flex items-center gap-1 mt-2 text-error text-sm font-semibold">
+<span class="material-symbols-outlined text-sm">warning</span>
+                            14 items overdue
+                        </div>
+</div>
+</div>
+</section>
+<!-- Chart and Sub-Metrics -->
+<section class="grid grid-cols-1 lg:grid-cols-4 gap-gutter mb-stack-lg">
+<div class="lg:col-span-3 bg-white border border-outline-variant rounded-xl p-stack-md h-80 flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm">Revenue Flow 2026</h3>
+<div class="flex gap-2">
+<button class="text-xs font-bold px-3 py-1 bg-primary text-on-primary rounded">Monthly</button>
+<button class="text-xs font-bold px-3 py-1 bg-surface-container text-on-surface-variant rounded">Weekly</button>
+</div>
+</div>
+<div class="flex-1 w-full relative flex items-end gap-2 pb-4">
+<!-- Mock Bars -->
+<div class="flex-1 bg-surface-container-high rounded-t hover:bg-secondary transition-colors h-[40%] relative group">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded">Jan</div>
+</div>
+<div class="flex-1 bg-surface-container-high rounded-t hover:bg-secondary transition-colors h-[55%]"></div>
+<div class="flex-1 bg-surface-container-high rounded-t hover:bg-secondary transition-colors h-[75%]"></div>
+<div class="flex-1 bg-surface-container-high rounded-t hover:bg-secondary transition-colors h-[60%]"></div>
+<div class="flex-1 bg-primary rounded-t h-[90%] relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-[10px] px-2 py-1 rounded font-data-sm whitespace-nowrap">Current: May</div>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-t h-[30%] border border-dashed border-outline-variant"></div>
+<div class="flex-1 bg-surface-container-low rounded-t h-[35%] border border-dashed border-outline-variant"></div>
+<div class="flex-1 bg-surface-container-low rounded-t h-[25%] border border-dashed border-outline-variant"></div>
+<div class="flex-1 bg-surface-container-low rounded-t h-[45%] border border-dashed border-outline-variant"></div>
+<div class="flex-1 bg-surface-container-low rounded-t h-[50%] border border-dashed border-outline-variant"></div>
+<div class="flex-1 bg-surface-container-low rounded-t h-[40%] border border-dashed border-outline-variant"></div>
+<div class="flex-1 bg-surface-container-low rounded-t h-[60%] border border-dashed border-outline-variant"></div>
+</div>
+</div>
+<div class="lg:col-span-1 space-y-gutter">
+<div class="bg-white border border-outline-variant rounded-xl p-stack-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">COLLECTION RATE</span>
+<div class="flex items-end gap-2">
+<span class="font-data-lg text-headline-md">88.2%</span>
+<span class="text-secondary text-xs mb-1 font-bold">+2.1%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-secondary h-full" style="width: 88%"></div>
+</div>
+</div>
+<div class="bg-white border border-outline-variant rounded-xl p-stack-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">TOP CUSTOMER (MAY)</span>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold">BK</div>
+<div>
+<p class="text-body-sm font-bold">Budi Kusuma</p>
+<p class="font-data-sm text-[10px] text-on-surface-variant">IDR 42.500.000 total</p>
+</div>
+</div>
+</div>
+<div class="bg-inverse-surface text-inverse-on-surface rounded-xl p-stack-md flex items-center justify-between">
+<div>
+<p class="text-xs opacity-70">Pending Audits</p>
+<p class="text-headline-sm font-bold">03</p>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed">verified</span>
+</div>
+</div>
+</section>
+<!-- Recent Transactions Table -->
+<section class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-stack-md py-4 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm">Recent Transactions</h3>
+<button class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">
+                        View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto scrollbar-hide">
+<table class="w-full text-left">
+<thead class="bg-surface-container-lowest border-b border-outline-variant">
+<tr>
+<th class="px-stack-md py-3 font-label-caps text-label-caps text-on-surface-variant">DATE</th>
+<th class="px-stack-md py-3 font-label-caps text-label-caps text-on-surface-variant">NOMOR BON</th>
+<th class="px-stack-md py-3 font-label-caps text-label-caps text-on-surface-variant">CUSTOMER</th>
+<th class="px-stack-md py-3 font-label-caps text-label-caps text-on-surface-variant">TYPE</th>
+<th class="px-stack-md py-3 font-label-caps text-label-caps text-on-surface-variant">AMOUNT</th>
+<th class="px-stack-md py-3 font-label-caps text-label-caps text-on-surface-variant">STATUS</th>
+<th class="px-stack-md py-3"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-stack-md py-4 font-data-md text-on-surface-variant">14 May 2026</td>
+<td class="px-stack-md py-4 font-data-md font-bold">#BN-88219</td>
+<td class="px-stack-md py-4 font-body-sm font-bold">PT. Maju Bersama</td>
+<td class="px-stack-md py-4 font-body-sm text-on-surface-variant">LM</td>
+<td class="px-stack-md py-4 font-data-md">IDR 12.500.000</td>
+<td class="px-stack-md py-4">
+<span class="status-chip bg-secondary-container/20 text-on-secondary-container">Lunas</span>
+</td>
+<td class="px-stack-md py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer group-hover:text-primary">more_vert</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-stack-md py-4 font-data-md text-on-surface-variant">13 May 2026</td>
+<td class="px-stack-md py-4 font-data-md font-bold">#BN-88218</td>
+<td class="px-stack-md py-4 font-body-sm font-bold">Anugerah Sejati</td>
+<td class="px-stack-md py-4 font-body-sm text-on-surface-variant">BR</td>
+<td class="px-stack-md py-4 font-data-md">IDR 4.210.000</td>
+<td class="px-stack-md py-4">
+<span class="status-chip bg-tertiary-fixed/20 text-on-tertiary-container">Piutang</span>
+</td>
+<td class="px-stack-md py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer group-hover:text-primary">more_vert</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-stack-md py-4 font-data-md text-on-surface-variant">13 May 2026</td>
+<td class="px-stack-md py-4 font-data-md font-bold">#BN-88217</td>
+<td class="px-stack-md py-4 font-body-sm font-bold">Citra Jaya Abadi</td>
+<td class="px-stack-md py-4 font-body-sm text-on-surface-variant">LM</td>
+<td class="px-stack-md py-4 font-data-md">IDR 28.900.000</td>
+<td class="px-stack-md py-4">
+<span class="status-chip bg-secondary-container/20 text-on-secondary-container">Lunas</span>
+</td>
+<td class="px-stack-md py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer group-hover:text-primary">more_vert</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-stack-md py-4 font-data-md text-on-surface-variant">12 May 2026</td>
+<td class="px-stack-md py-4 font-data-md font-bold">#BN-88216</td>
+<td class="px-stack-md py-4 font-body-sm font-bold">Bpk. Slamet</td>
+<td class="px-stack-md py-4 font-body-sm text-on-surface-variant">BR</td>
+<td class="px-stack-md py-4 font-data-md">IDR 1.450.000</td>
+<td class="px-stack-md py-4">
+<span class="status-chip bg-tertiary-fixed/20 text-on-tertiary-container">Piutang</span>
+</td>
+<td class="px-stack-md py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer group-hover:text-primary">more_vert</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-stack-md py-4 font-data-md text-on-surface-variant">10 May 2026</td>
+<td class="px-stack-md py-4 font-data-md font-bold">#BN-88215</td>
+<td class="px-stack-md py-4 font-body-sm font-bold">Globalindo Logistik</td>
+<td class="px-stack-md py-4 font-body-sm text-on-surface-variant">LM</td>
+<td class="px-stack-md py-4 font-data-md">IDR 55.000.000</td>
+<td class="px-stack-md py-4">
+<span class="status-chip bg-secondary-container/20 text-on-secondary-container">Lunas</span>
+</td>
+<td class="px-stack-md py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer group-hover:text-primary">more_vert</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-stack-md py-3 bg-surface-container-lowest border-t border-outline-variant flex justify-between items-center">
+<span class="font-body-sm text-on-surface-variant">Showing 5 of 1,280 transactions</span>
+<div class="flex gap-1">
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-container-high active:scale-95 transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-container-high active:scale-95 transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Logic -->
+<div class="fixed bottom-10 right-10 flex flex-col gap-3">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-transform" title="Quick Add">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<script>
+        // Micro-interaction for sidebar collapse or mobile toggle if needed
+        document.querySelectorAll('nav div').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('nav div').forEach(i => {
+                    i.classList.remove('text-primary', 'font-bold', 'border-r-2', 'border-primary', 'bg-surface-container-low');
+                    i.classList.add('text-on-surface-variant');
+                });
+                this.classList.add('text-primary', 'font-bold', 'border-r-2', 'border-primary', 'bg-surface-container-low');
+                this.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>
